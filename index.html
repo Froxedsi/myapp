@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моё приложение</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 24px 16px;
+      background: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #000000);
+    }
+    h1 { text-align: center; }
+    .card {
+      background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <h1 id="hello">Привет!</h1>
+
+  <div class="card">
+    <h2>🤝 Условия</h2>
+    <p>Здесь ваш текст про условия.</p>
+  </div>
+  <div class="card">
+    <h2>💰 Цены</h2>
+    <p>Здесь ваш прайс.</p>
+  </div>
+  <div class="card">
+    <h2>📞 Контакты</h2>
+    <p>Напишите нам в Telegram.</p>
+  </div>
+
+  <script>
+    const tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user) {
+      document.getElementById("hello").textContent = "Привет, " + user.first_name + "!";
+    }
+  </script>
+</body>
+</html>
