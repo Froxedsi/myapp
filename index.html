@@ -5,53 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PinkSwap</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font:16px/1.5 Manrope,sans-serif;background:#1a1030;color:#eef6ff;padding:0 16px 24px}
-main{max-width:440px;margin:auto}
-.lights{display:flex;justify-content:space-between;border-top:2px solid #4a3570;margin:0 -16px;padding:0 10px}
-.lights i{width:11px;height:16px;border-radius:50%;background:currentColor;color:#ff6fcf;box-shadow:0 0 14px;animation:blink 1.6s infinite alternate}
-.lights i:nth-child(2n){color:#a98bff;animation-delay:.6s}
-.lights i:nth-child(3n){color:#7ff0dc;animation-delay:1.1s}
-@keyframes blink{from{opacity:.35}}
-h1{font:600 26px Unbounded,sans-serif;margin:22px 0 4px}
-.sub{color:#bcaed8;font-size:14px;margin-bottom:18px}
-.ticket{background:#eef6ff;color:#1a1030;border-radius:20px;padding:20px}
-.ticket label{font-size:13px;color:#5d4d80}
-.ticket input{width:100%;border:0;background:none;color:inherit;font:600 34px Unbounded,sans-serif;outline:0;padding:6px 0;border-bottom:2px solid #d9cfee}
-.ticket input:focus{border-color:#e83fae}
-.cut{border-top:3px dashed #1a1030;margin:18px -20px}
-output{display:block;font:600 34px Unbounded,sans-serif;color:#7a3fe0;overflow-wrap:anywhere}
-.info{font-size:13px;color:#5d4d80;margin-top:8px}
-form{margin-top:22px}
-form input,textarea{width:100%;padding:14px;margin-bottom:10px;border:1px solid #4a3570;border-radius:12px;background:#24163f;color:#eef6ff;font:inherit}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:#ff6fcf;color:#1a1030;font:700 16px Manrope,sans-serif;cursor:pointer}
-button:disabled{opacity:.45}
-button.ghost{margin-top:10px;background:none;border:1px solid #a98bff;color:#eef6ff}
-#message{min-height:24px;text-align:center;margin:10px 0;color:#ffb3e6}
-footer{text-align:center;font-size:12px;color:#8f80ad;margin-top:18px}
-.snow{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.35}
-@keyframes fall{to{transform:translateY(110vh)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}}
-nav{display:flex;gap:6px;margin-bottom:16px}
-nav button{padding:10px;background:#24163f;color:#bcaed8;font-size:14px}
-nav button.on{background:#a98bff;color:#1a1030}
+body{font-family:Arial,sans-serif;background:#100b1b;color:#fff;overflow-x:hidden;padding:0 20px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#8b3dbb33,transparent 40%),radial-gradient(circle at 80% 60%,#ed4ca733,transparent 40%)}
+main{max-width:490px;margin:auto}
 [hidden]{display:none!important}
-.row{background:#24163f;border-radius:12px;padding:12px;margin-bottom:10px}
-.row div{display:flex;gap:8px;margin-top:8px}
-.set{display:flex;gap:8px;margin-bottom:10px}
-.set input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #4a3570;background:#24163f;color:#eef6ff;font:inherit}
+.lights{display:flex;justify-content:space-around;padding:12px}
+.lights i{width:10px;height:15px;border-radius:50%;color:#ff72d2;background:currentColor;box-shadow:0 0 15px currentColor;animation:glow 1s infinite alternate}
+.lights i:nth-child(2n){color:#b68aff;animation-delay:.5s}
+.lights i:nth-child(3n){color:#83f5e1;animation-delay:.8s}
+@keyframes glow{from{opacity:.5}}
+.logo{font-size:27px;font-weight:bold;text-align:center;color:#ff73d5;padding:14px 0}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:clamp(30px,8vw,48px);margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,#ff73d5,#a981ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b9a9c9;line-height:1.7}
+.status{display:inline-block;margin-top:25px;padding:10px 18px;border:1px solid #a75de966;border-radius:30px;background:#a75de91a;color:#d7aaff}
+nav{display:flex;gap:6px;margin-bottom:18px}
+nav button{padding:12px 4px;font-size:13px;background:#21152f;color:#d7c6e8}
+.ticket{padding:30px 22px;border:1px solid #bd78ff44;border-radius:25px;background:linear-gradient(145deg,#21152f,#171021);box-shadow:0 0 45px #a644b522}
+.ticket label{display:block;color:#c9b8d8;margin-bottom:10px;font-size:14px}
+input,textarea{width:100%;min-width:0;padding:16px;background:#120d1b;border:1px solid #583b70;border-radius:12px;color:#fff;font:inherit;font-size:17px;outline:0}
+input:focus,textarea:focus{border-color:#e46ad9;box-shadow:0 0 12px #e46ad944}
+output{display:block;padding:16px;background:#120d1b;border:1px solid #583b70;border-radius:12px;font-size:17px;overflow-wrap:anywhere}
+.cut{height:20px}
+.info{padding:12px;margin-top:14px;border-radius:12px;background:#a64bcd18;color:#e5b3ff;text-align:center;font-size:14px}
+form{margin-top:22px;padding:22px;background:#21152f;border:1px solid #bd78ff44;border-radius:22px}
+form input,textarea{margin-bottom:15px}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#df55b9,#9664ec);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+nav button.on{background:linear-gradient(90deg,#df55b9,#9664ec);color:#fff}
+button:disabled{opacity:.45}
+button.ghost{margin-top:12px;background:none;border:1px solid #583b70}
+#message{min-height:24px;margin-top:15px;text-align:center;color:#e5aaff}
+h2{font-size:17px;margin:20px 0 10px;text-align:center}
+.row{padding:18px;margin-bottom:12px;border:1px solid #a75de933;border-radius:18px;background:#21152f99;line-height:1.6}
+.row div,.set{display:flex;gap:8px;margin-top:10px}
 .set button,.row button{padding:11px;font-size:14px}
 .set input+button{width:auto}
-h2{font-size:15px;margin:18px 0 8px}
+details p{color:#bbaacb;margin-top:8px}
+.features{margin-top:40px;text-align:center}
+.features p{color:#bbaacb;font-size:13px}
+footer{padding:35px 0;text-align:center;color:#8e7c9f;font-size:13px}
+.snow{position:fixed;top:-20px;pointer-events:none;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}}
 </style>
 </head>
 <body>
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
-  <h1>❄ PinkSwap</h1>
-  <p class="sub">Демо-обменник: рассчитайте покупку USDT</p>
+  <div class="logo">✦ PinkSwap</div>
+  <section class="hero">
+    <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
+    <p>Удобный калькулятор обмена.<br>Рассчитай, сколько USDT получишь.</p>
+    <div class="status">✦ Демо-версия обменника</div>
+  </section>
   <nav><button data-tab="exchange" class="on">Обмен</button><button data-tab="mine">Мои заявки</button><button data-tab="faq">Вопросы</button><button data-tab="admin" id="adminTab" hidden>Админ</button></nav>
   <div id="exchange">
   <section class="ticket">
@@ -82,6 +92,7 @@ h2{font-size:15px;margin:18px 0 8px}
     <h2>Активные заявки</h2>
     <div id="queue"></div>
     <div class="set"><button data-act="refresh">Обновить данные</button></div>
+    <div class="set"><input id="vFind" placeholder="Номер или контакт"><button data-act="find" data-from="vFind">Найти</button></div>
     <div id="owner">
       <h2>Отчёты</h2>
       <div class="set"><button data-act="stats">Статистика</button><button data-act="export">Таблица</button><button data-act="backup">Копия базы</button></div>
@@ -98,6 +109,11 @@ h2{font-size:15px;margin:18px 0 8px}
     </div>
   </div>
   <button class="ghost" id="support">💬 Поддержка</button>
+  <section class="features">
+    <div class="row">💜<h2>Удобство</h2><p>Простой интерфейс и понятный калькулятор.</p></div>
+    <div class="row">❄️<h2>Прозрачный курс</h2><p>Отображается выбранный курс обмена.</p></div>
+    <div class="row">✨<h2>Комфорт</h2><p>Современный дизайн для любых устройств.</p></div>
+  </section>
   <footer>Демонстрационный интерфейс. Реальные обменные операции не выполняются.</footer>
 </main>
 <script>
@@ -129,8 +145,22 @@ $("form").onsubmit = e => {
   if (!data.name || !data.contact) return $("message").textContent = "Заполните имя и контакт.";
   if (!(data.sum >= MIN && data.sum <= MAX)) return $("message").textContent = "Сумма вне лимитов: " + $("limits").textContent.toLowerCase() + ".";
   if (!tg || tg.platform === "unknown") return $("message").textContent = "Откройте приложение в Telegram.";
+  save("form", JSON.stringify(data));
   tg.sendData(JSON.stringify(data));
 };
+
+function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+try {
+  const last = JSON.parse(load("form"));
+  if (last) {
+    $("name").value = last.name;
+    $("contact").value = last.contact;
+    $("amount").value = Math.min(MAX, Math.max(MIN, last.sum));
+    calc();
+  }
+} catch (e) {}
+
 
 $("support").onclick = () => {
   const url = "https://t.me/yavlondone";
@@ -138,10 +168,10 @@ $("support").onclick = () => {
   else window.open(url);
 };
 
-const NAMES = {new: "🆕 Новая", work: "⏳ В работе", done: "✅ Завершена", no: "❌ Отклонена"};
+const NAMES = {new: "🆕 Новая", work: "⏳ В работе", done: "✅ Завершена", no: "❌ Отклонена", cancel: "🚫 Отменена"};
 const rows = key => (q.get(key) || "").split(",").filter(Boolean).map(x => x.split(":"));
 const line = ([id, sum, rate, st]) => `<b>№${Number(id)}</b> · ${fmt(Number(sum))} RUB<br>Курс ${fmt(Number(rate))}, ${NAMES[st] || ""}`;
-$("mine").innerHTML = rows("mine").map(r => `<div class="row">${line(r)}</div>`).join("") || "<p>Заявок пока нет.</p>";
+$("mine").innerHTML = rows("mine").map(r => `<div class="row">${line(r)}${r[3] === "new" ? `<div><button data-cancel="${Number(r[0])}">Отменить</button></div>` : ""}</div>`).join("") || "<p>Заявок пока нет.</p>";
 const role = q.get("admin");
 $("adminTab").hidden = !role;
 $("owner").hidden = role !== "2";
@@ -158,6 +188,7 @@ document.addEventListener("click", e => {
     document.querySelectorAll("nav button").forEach(n => n.classList.toggle("on", n === b));
     ["exchange", "mine", "faq", "admin"].forEach(id => $(id).hidden = id !== b.dataset.tab);
   }
+  if (b.dataset.cancel && tg) tg.sendData(JSON.stringify({type: "cancel", id: b.dataset.cancel}));
   if (b.dataset.act && tg) {
     let value = b.dataset.from ? $(b.dataset.from).value.trim() : b.dataset.value;
     if (b.dataset.act !== "send") value = (value || "").replace(/,/g, ".");
@@ -165,7 +196,7 @@ document.addEventListener("click", e => {
   }
 });
 
-for (let i = 0; i < 25; i++) {
+for (let i = 0; i < 45; i++) {
   const s = document.createElement("div");
   s.className = "snow";
   s.textContent = "❄";
