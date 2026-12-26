@@ -52,7 +52,7 @@ h2{font-size:15px;margin:18px 0 8px}
 <main>
   <h1>❄ PinkSwap</h1>
   <p class="sub">Демо-обменник: рассчитайте покупку USDT</p>
-  <nav><button data-tab="exchange" class="on">Обмен</button><button data-tab="mine">Мои заявки</button><button data-tab="admin" id="adminTab" hidden>Админ</button></nav>
+  <nav><button data-tab="exchange" class="on">Обмен</button><button data-tab="mine">Мои заявки</button><button data-tab="faq">Вопросы</button><button data-tab="admin" id="adminTab" hidden>Админ</button></nav>
   <div id="exchange">
   <section class="ticket">
     <label for="amount">Вы отдаёте, RUB</label>
@@ -72,11 +72,19 @@ h2{font-size:15px;margin:18px 0 8px}
   <div id="message"></div>
   </div>
   <div id="mine" hidden></div>
+  <div id="faq" hidden>
+    <details class="row"><summary>Это настоящий обмен?</summary><p>Нет, это демо. Деньги и USDT не переводятся.</p></details>
+    <details class="row"><summary>Как узнать статус?</summary><p>Во вкладке «Мои заявки». Бот также пришлёт сообщение.</p></details>
+    <details class="row"><summary>Как связаться с оператором?</summary><p>Кнопкой «Поддержка» на вкладке «Обмен».</p></details>
+    <details class="row"><summary>Как прикрепить фото?</summary><p>Отправьте боту тестовую картинку после заявки.</p></details>
+  </div>
   <div id="admin" hidden>
     <h2>Активные заявки</h2>
     <div id="queue"></div>
     <div class="set"><button data-act="refresh">Обновить данные</button></div>
     <div id="owner">
+      <h2>Отчёты</h2>
+      <div class="set"><button data-act="stats">Статистика</button><button data-act="export">Таблица</button><button data-act="backup">Копия базы</button></div>
       <h2>Курс и лимиты</h2>
       <div class="set"><input id="vRate" inputmode="decimal" placeholder="Курс"><button data-act="rate" data-from="vRate">Сохранить</button></div>
       <div class="set"><input id="vLimits" placeholder="Мин и макс через пробел"><button data-act="limits" data-from="vLimits">Сохранить</button></div>
@@ -148,7 +156,7 @@ document.addEventListener("click", e => {
   if (!b) return;
   if (b.dataset.tab) {
     document.querySelectorAll("nav button").forEach(n => n.classList.toggle("on", n === b));
-    ["exchange", "mine", "admin"].forEach(id => $(id).hidden = id !== b.dataset.tab);
+    ["exchange", "mine", "faq", "admin"].forEach(id => $(id).hidden = id !== b.dataset.tab);
   }
   if (b.dataset.act && tg) {
     let value = b.dataset.from ? $(b.dataset.from).value.trim() : b.dataset.value;
