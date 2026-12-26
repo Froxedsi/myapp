@@ -82,7 +82,7 @@ output.pop{animation:pop .25s}
   <section class="hero">
     <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
     <p>Удобный калькулятор обмена.<br>Рассчитай, сколько рублей получишь.</p>
-    <div class="status">✦ Демо-версия обменника</div>
+    <div class="status">✦ PinkSwap</div>
   </section>
   <nav><button data-tab="exchange" class="on"><span>💱</span>Обмен</button><button data-tab="mine"><span>📋</span>Заявки</button><button data-tab="reviews"><span>⭐</span>Отзывы</button><button data-tab="profile"><span>👤</span>Профиль</button><button data-tab="faq"><span>❓</span>Вопросы</button><button data-tab="admin" id="adminTab" hidden><span>⚙️</span>Админ</button></nav>
   <div id="exchange">
@@ -106,7 +106,7 @@ output.pop{animation:pop .25s}
       <button type="button" data-pay="Чек xRocket">xRocket · чеком</button>
     </div>
     <h2>Шаг 3. Ваши данные</h2>
-    <p class="info" style="margin-bottom:10px">Это демо: вводите выдуманные данные.</p>
+    <p class="info" style="margin-bottom:10px">Сервис находится в тестовом режиме. Не указывайте реальные персональные данные.</p>
     <input id="name" placeholder="ФИО" maxlength="60" required>
     <input id="contact" type="tel" placeholder="Телефон" maxlength="20" required>
     <input id="bank" placeholder="Банк" maxlength="40" required>
@@ -126,7 +126,7 @@ output.pop{animation:pop .25s}
       <button id="revSend">Отправить</button></div>
   </div>
   <div id="faq" hidden>
-    <details class="row"><summary>Это настоящий обмен?</summary><p>Нет, это демо. Деньги и USDT не переводятся.</p></details>
+    <details class="row"><summary>Это настоящий обмен?</summary><p>Сейчас доступны только проверка интерфейса и оформление тестовых заявок. Переводы рублей и USDT не выполняются.</p></details>
     <details class="row"><summary>Как узнать статус?</summary><p>Во вкладке «Мои заявки». Бот также пришлёт сообщение.</p></details>
     <details class="row"><summary>Как связаться с оператором?</summary><p>Кнопкой «Поддержка» на вкладке «Обмен».</p></details>
     <details class="row"><summary>Как прикрепить фото?</summary><p>Отправьте боту тестовую картинку после заявки.</p></details>
@@ -157,7 +157,7 @@ output.pop{animation:pop .25s}
     <div class="row">❄️<h2>Прозрачный курс</h2><p>Отображается выбранный курс обмена.</p></div>
     <div class="row">✨<h2>Комфорт</h2><p>Современный дизайн для любых устройств.</p></div>
   </section>
-  <footer>Демонстрационный интерфейс. Реальные обменные операции не выполняются.</footer>
+  <footer>Тестовый режим: реальные обменные операции пока не выполняются.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -172,7 +172,7 @@ const fmt = n => n.toLocaleString("ru-RU", {maximumFractionDigits: 2});
 
 $("amount").value = MIN;
 $("limits").textContent = "От " + fmt(MIN) + " до " + fmt(MAX) + " RUB";
-$("rate").textContent = "Демо-курс: 1 USDT = " + fmt(RATE) + " RUB";
+$("rate").textContent = "Расчётный курс: 1 USDT = " + fmt(RATE) + " RUB";
 let side = "buy";
 const SELL = Number(q.get("sell")) || 93;
 const calc = () => {
@@ -199,7 +199,7 @@ const label = id => document.querySelector(`label[for="${id}"]`);
   const sell = true;
   label("amount").textContent = sell ? "Вы отдаёте, USDT" : "Вы отдаёте, RUB";
   $("result").previousElementSibling.textContent = sell ? "Вы получите по СБП, RUB" : "Вы получите, USDT";
-  $("rate").textContent = "Демо-курс: 1 USDT = " + fmt(sell ? SELL : RATE) + " RUB";
+  $("rate").textContent = "Расчётный курс: 1 USDT = " + fmt(sell ? SELL : RATE) + " RUB";
   $("form").querySelector("h2").textContent = sell ? "Шаг 2. Как передать USDT" : "Шаг 2. Как получить USDT";
   [document.querySelector("[data-sum]").parentElement, $("want"), label("want")].forEach(el => el.hidden = sell);
   $("pdfRow").hidden = !sell;
@@ -292,7 +292,7 @@ const queue = id => X.a && X.a[0] === id && X.a[1] === "new" ? `<p>Перед в
 $("mine").innerHTML = rows("mine").map(r => {
   const [id, sum, rate, st, sell] = r;
   return `<div class="row">${line(r)}${bar(st)}${queue(Number(id))}
-    ${st === "done" ? `<details><summary>🧾 Чек (демо)</summary><p>PinkSwap, заявка №${Number(id)}<br>${sell === "1" ? `${fmt(sum / rate)} USDT → ${fmt(Number(sum))} RUB` : `${fmt(Number(sum))} RUB → ${fmt(sum / rate)} USDT`}<br>Реальный перевод не выполнялся.</p></details>` : ""}
+    ${st === "done" ? `<details><summary>🧾 Предпросмотр чека</summary><p>PinkSwap, заявка №${Number(id)}<br>${sell === "1" ? `${fmt(sum / rate)} USDT → ${fmt(Number(sum))} RUB` : `${fmt(Number(sum))} RUB → ${fmt(sum / rate)} USDT`}<br>Реальный перевод не выполнялся.</p></details>` : ""}
     ${st === "new" ? `<div><button data-cancel="${Number(id)}">Отменить</button></div>` : ""}</div>`;
 }).join("") || "<p>Заявок пока нет.</p>";
 
