@@ -81,13 +81,12 @@ output.pop{animation:pop .25s}
   <div class="logo">✦ PinkSwap</div>
   <section class="hero">
     <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
-    <p>Удобный калькулятор обмена.<br>Рассчитай, сколько USDT получишь.</p>
+    <p>Удобный калькулятор обмена.<br>Рассчитай, сколько рублей получишь.</p>
     <div class="status">✦ Демо-версия обменника</div>
   </section>
   <nav><button data-tab="exchange" class="on"><span>💱</span>Обмен</button><button data-tab="mine"><span>📋</span>Заявки</button><button data-tab="reviews"><span>⭐</span>Отзывы</button><button data-tab="profile"><span>👤</span>Профиль</button><button data-tab="faq"><span>❓</span>Вопросы</button><button data-tab="admin" id="adminTab" hidden><span>⚙️</span>Админ</button></nav>
   <div id="exchange">
   <h2>Шаг 1. Сумма</h2>
-  <div class="chips pay"><button type="button" data-side="buy" class="on">Купить USDT</button><button type="button" data-side="sell">Продать USDT</button></div>
   <section class="ticket">
     <label for="amount">Вы отдаёте, RUB</label>
     <input type="number" id="amount" inputmode="decimal">
@@ -195,10 +194,9 @@ function choose(value) {
 document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => choose(b.dataset.pay));
 
 const label = id => document.querySelector(`label[for="${id}"]`);
-document.querySelectorAll("[data-side]").forEach(b => b.onclick = () => {
-  side = b.dataset.side;
-  const sell = side === "sell";
-  document.querySelectorAll("[data-side]").forEach(x => x.classList.toggle("on", x === b));
+{
+  side = "sell";
+  const sell = true;
   label("amount").textContent = sell ? "Вы отдаёте, USDT" : "Вы отдаёте, RUB";
   $("result").previousElementSibling.textContent = sell ? "Вы получите по СБП, RUB" : "Вы получите, USDT";
   $("rate").textContent = "Демо-курс: 1 USDT = " + fmt(sell ? SELL : RATE) + " RUB";
@@ -207,7 +205,7 @@ document.querySelectorAll("[data-side]").forEach(b => b.onclick = () => {
   $("pdfRow").hidden = !sell;
   $("amount").value = sell ? Math.ceil(MIN / SELL) : MIN;
   calc();
-});
+}
 
 $("form").onsubmit = e => {
   e.preventDefault();
@@ -231,7 +229,7 @@ try {
     $("contact").value = last.contact;
     $("bank").value = last.bank || "";
     choose(last.method || "");
-    $("amount").value = Math.min(MAX, Math.max(MIN, last.sum));
+    if (last.usdt) $("amount").value = last.usdt;
     calc();
   }
 } catch (e) {}
@@ -251,7 +249,7 @@ const role = q.get("admin");
 $("adminTab").hidden = !role;
 $("owner").hidden = role !== "2";
 $("modeTitle").textContent = "Кому идут заявки: " + (q.get("mode") === "turn" ? "по очереди" : "всем");
-$("vRate").value = RATE;
+$("vRate").value = SELL;
 $("vLimits").value = MIN + " " + MAX;
 const btn = (id, st, text) => `<button data-act="status" data-id="${Number(id)}" data-value="${st}">${text}</button>`;
 $("queue").innerHTML = rows("queue").map(r => `<div class="row">${line(r)}<div>${r[3] === "new" ? btn(r[0], "work", "Взять") : btn(r[0], "done", "Завершить")}${btn(r[0], "no", "Отклонить")}</div></div>`).join("") || "<p>Активных заявок нет.</p>";
