@@ -1,53 +1,156 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Моё приложение</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 0;
-      padding: 24px 16px;
-      background: var(--tg-theme-bg-color, #ffffff);
-      color: var(--tg-theme-text-color, #000000);
-    }
-    h1 { text-align: center; }
-    .card {
-      background: var(--tg-theme-secondary-bg-color, #f0f0f0);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .card h2 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0; opacity: 0.8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinkSwap — USDT Exchange</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#100b1b;color:#fff;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 20%,#8b3dbb33,transparent 40%),radial-gradient(circle at 80% 60%,#ed4ca733,transparent 40%)}
+.snow{position:fixed;top:-20px;pointer-events:none;z-index:100;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.garland{display:flex;justify-content:space-around;padding:12px}
+.bulb{width:10px;height:15px;border-radius:50%;color:#ff72d2;background:currentColor;box-shadow:0 0 15px currentColor;animation:glow 1s infinite alternate}
+.bulb:nth-child(2n){color:#b68aff;animation-delay:.5s}
+.bulb:nth-child(3n){color:#83f5e1;animation-delay:.8s}
+@keyframes glow{from{opacity:.5}to{opacity:1}}
+header,.hero{text-align:center;padding:14px 20px}
+.logo{font-size:27px;font-weight:bold;color:#ff73d5}
+nav a{color:#d7c6e8;text-decoration:none;display:inline-block;margin:14px 8px 0;font-size:14px}
+.hero{padding-top:24px}
+.hero h1{font-size:clamp(30px,8vw,56px);margin-bottom:14px}
+.hero h1 span{color:#c57dff}
+.hero p{color:#b9a9c9;line-height:1.6}
+.status{display:inline-block;margin-top:18px;padding:9px 16px;border:1px solid #a75de966;border-radius:30px;background:#a75de91a;color:#d7aaff}
+.container{max-width:530px;margin:auto;padding:0 16px}
+.card{margin:28px 0;padding:22px;border:1px solid #bd78ff44;border-radius:22px;background:linear-gradient(145deg,#21152f,#171021)}
+.card h2{text-align:center;margin-bottom:22px;font-size:21px}
+label{display:block;color:#c9b8d8;margin-bottom:8px;font-size:14px}
+input,select,textarea{width:100%;padding:15px;margin-bottom:15px;background:#120d1b;border:1px solid #583b70;border-radius:12px;color:#fff;font:inherit;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#e46ad9}
+textarea{resize:vertical;min-height:90px}
+.rate{padding:14px;margin-bottom:18px;border-radius:12px;background:#a64bcd18;color:#e5b3ff;text-align:center}
+button{width:100%;padding:16px;border:none;border-radius:12px;background:linear-gradient(90deg,#df55b9,#9664ec);color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.features p{font-size:14px;color:#bbaacb;line-height:1.6;margin-bottom:12px}
+#message{margin-top:15px;text-align:center;color:#e5aaff;line-height:1.6}
+footer{padding:30px 20px;text-align:center;color:#8e7c9f;font-size:13px;line-height:1.8}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.bulb{animation:none}}
+</style>
 </head>
 <body>
-  <h1 id="hello">Привет!</h1>
+<div class="garland"><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div></div>
 
-  <div class="card">
-    <h2>🤝 Условия</h2>
-    <p>Здесь ваш текст про условия.</p>
-  </div>
-  <div class="card">
-    <h2>💰 Цены</h2>
-    <p>Здесь ваш прайс.</p>
-  </div>
-  <div class="card">
-    <h2>📞 Контакты</h2>
-    <p>Напишите нам в Telegram.</p>
-  </div>
+<header>
+  <div class="logo">✦ PinkSwap</div>
+  <nav><a href="#exchange">Обмен</a><a href="#advantages">Преимущества</a><a href="#application">Заявка</a></nav>
+</header>
 
-  <script>
-    const tg = Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (user) {
-      document.getElementById("hello").textContent = "Привет, " + user.first_name + "!";
-    }
-  </script>
+<section class="hero">
+  <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
+  <p>Удобный калькулятор обмена.<br>Выбирай направление и рассчитывай сумму.</p>
+  <div class="status">✦ Демо-версия обменника</div>
+</section>
+
+<div class="container">
+  <section class="card" id="exchange">
+    <h2>❄ Калькулятор обмена</h2>
+    <label for="amount">Вы отдаёте</label>
+    <input type="number" id="amount" value="1000" min="0" inputmode="decimal" oninput="calculate()">
+    <label for="direction">Направление</label>
+    <select id="direction" onchange="calculate()">
+      <option value="buy">Покупка USDT за RUB</option>
+      <option value="sell">Продажа USDT за RUB</option>
+    </select>
+    <div class="rate">Демо-курс: <strong id="rateText"></strong></div>
+    <label id="resultLabel" for="result">Вы получите</label>
+    <input type="text" id="result" readonly>
+    <button type="button" onclick="goToApplication()">Оставить заявку</button>
+  </section>
+
+  <section class="card features" id="advantages">
+    <h2>✨ Преимущества</h2>
+    <p>💜 Простой интерфейс и понятный калькулятор.</p>
+    <p>❄️ Курс виден сразу.</p>
+    <p>✨ Удобно на телефоне и компьютере.</p>
+  </section>
+
+  <section class="card" id="application">
+    <h2>🎁 Заявка на обмен</h2>
+    <form id="exchangeForm">
+      <input type="text" id="name" placeholder="Ваше имя" maxlength="60" required>
+      <input type="text" id="contact" placeholder="Контакт для связи" maxlength="60" required>
+      <select id="operation">
+        <option>Покупка USDT</option>
+        <option>Продажа USDT</option>
+      </select>
+      <input type="number" id="sum" placeholder="Сумма обмена" min="0.01" step="any" required>
+      <textarea id="comment" placeholder="Комментарий (необязательно)" maxlength="300"></textarea>
+      <button type="submit">Отправить заявку</button>
+    </form>
+    <div id="message"></div>
+  </section>
+</div>
+
+<footer>© 2026 PinkSwap. Демонстрационный интерфейс.<br>Реальные обменные операции не выполняются.</footer>
+
+<script>
+const RATE = 95; // курс RUB за 1 USDT, меняйте здесь
+const $ = id => document.getElementById(id);
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement("div");
+  s.className = "snow";
+  s.textContent = "❄";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.fontSize = 8 + Math.random() * 13 + "px";
+  s.style.opacity = Math.random();
+  s.style.animationDuration = 5 + Math.random() * 10 + "s";
+  s.style.animationDelay = Math.random() * 10 + "s";
+  document.body.appendChild(s);
+}
+
+function calculate() {
+  const amount = Number($("amount").value);
+  const buy = $("direction").value === "buy";
+  $("rateText").textContent = "1 USDT = " + RATE + " RUB";
+  $("resultLabel").textContent = buy ? "Вы получите USDT" : "Вы получите RUB";
+  const total = buy ? amount / RATE : amount * RATE;
+  $("result").value = amount >= 0 ? total.toLocaleString("ru-RU", {maximumFractionDigits: 2}) : "";
+}
+
+function goToApplication() {
+  $("sum").value = $("amount").value;
+  $("operation").value = $("direction").value === "buy" ? "Покупка USDT" : "Продажа USDT";
+  $("application").scrollIntoView();
+}
+
+$("exchangeForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = {
+    name: $("name").value.trim(),
+    contact: $("contact").value.trim(),
+    operation: $("operation").value,
+    sum: Number($("sum").value),
+    comment: $("comment").value.trim()
+  };
+  if (!data.name || !data.contact || !(data.sum > 0)) {
+    $("message").textContent = "Проверьте заполненные поля.";
+    return;
+  }
+  if (!tg || tg.platform === "unknown") {
+    $("message").textContent = "Откройте приложение в Telegram, чтобы отправить заявку.";
+    return;
+  }
+  $("message").textContent = "Отправляем. Если окно не закрылось, откройте приложение кнопкой внизу чата.";
+  tg.sendData(JSON.stringify(data));
+});
+
+calculate();
+</script>
 </body>
 </html>
