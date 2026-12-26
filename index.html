@@ -50,22 +50,17 @@ footer{padding:30px 20px;text-align:center;color:#8e7c9f;font-size:13px;line-hei
 
 <section class="hero">
   <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
-  <p>Удобный калькулятор обмена.<br>Выбирай направление и рассчитывай сумму.</p>
+  <p>Удобный калькулятор обмена.<br>Рассчитай, сколько USDT получишь.</p>
   <div class="status">✦ Демо-версия обменника</div>
 </section>
 
 <div class="container">
   <section class="card" id="exchange">
     <h2>❄ Калькулятор обмена</h2>
-    <label for="amount">Вы отдаёте</label>
+    <label for="amount">Вы отдаёте, RUB</label>
     <input type="number" id="amount" value="1000" min="0" inputmode="decimal" oninput="calculate()">
-    <label for="direction">Направление</label>
-    <select id="direction" onchange="calculate()">
-      <option value="buy">Покупка USDT за RUB</option>
-      <option value="sell">Продажа USDT за RUB</option>
-    </select>
     <div class="rate">Демо-курс: <strong id="rateText"></strong></div>
-    <label id="resultLabel" for="result">Вы получите</label>
+    <label id="resultLabel" for="result">Вы получите, USDT</label>
     <input type="text" id="result" readonly>
     <button type="button" onclick="goToApplication()">Оставить заявку</button>
   </section>
@@ -82,22 +77,19 @@ footer{padding:30px 20px;text-align:center;color:#8e7c9f;font-size:13px;line-hei
     <form id="exchangeForm">
       <input type="text" id="name" placeholder="Ваше имя" maxlength="60" required>
       <input type="text" id="contact" placeholder="Контакт для связи" maxlength="60" required>
-      <select id="operation">
-        <option>Покупка USDT</option>
-        <option>Продажа USDT</option>
-      </select>
-      <input type="number" id="sum" placeholder="Сумма обмена" min="0.01" step="any" required>
+      <input type="number" id="sum" placeholder="Сумма в RUB" min="0.01" step="any" required>
       <textarea id="comment" placeholder="Комментарий (необязательно)" maxlength="300"></textarea>
       <button type="submit">Отправить заявку</button>
     </form>
     <div id="message"></div>
+    <button type="button" onclick="support()" style="margin-top:12px">💬 Поддержка</button>
   </section>
 </div>
 
 <footer>© 2026 PinkSwap. Демонстрационный интерфейс.<br>Реальные обменные операции не выполняются.</footer>
 
 <script>
-const RATE = 95; // курс RUB за 1 USDT, меняйте здесь
+const RATE = Number(new URLSearchParams(location.search).get("rate")) || 95; // курс задаётся в боте
 const $ = id => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
@@ -116,17 +108,19 @@ for (let i = 0; i < 40; i++) {
 
 function calculate() {
   const amount = Number($("amount").value);
-  const buy = $("direction").value === "buy";
   $("rateText").textContent = "1 USDT = " + RATE + " RUB";
-  $("resultLabel").textContent = buy ? "Вы получите USDT" : "Вы получите RUB";
-  const total = buy ? amount / RATE : amount * RATE;
-  $("result").value = amount >= 0 ? total.toLocaleString("ru-RU", {maximumFractionDigits: 2}) : "";
+  $("result").value = amount >= 0 ? (amount / RATE).toLocaleString("ru-RU", {maximumFractionDigits: 2}) : "";
 }
 
 function goToApplication() {
   $("sum").value = $("amount").value;
-  $("operation").value = $("direction").value === "buy" ? "Покупка USDT" : "Продажа USDT";
   $("application").scrollIntoView();
+}
+
+function support() {
+  const url = "https://t.me/yavlondone";
+  if (tg && tg.platform !== "unknown") tg.openTelegramLink(url);
+  else window.open(url);
 }
 
 $("exchangeForm").addEventListener("submit", e => {
@@ -134,7 +128,7 @@ $("exchangeForm").addEventListener("submit", e => {
   const data = {
     name: $("name").value.trim(),
     contact: $("contact").value.trim(),
-    operation: $("operation").value,
+    operation: "Покупка USDT",
     sum: Number($("sum").value),
     comment: $("comment").value.trim()
   };
