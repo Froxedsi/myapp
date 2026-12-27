@@ -73,6 +73,56 @@ output.pop{animation:pop .25s}
 #send{background-size:200% 100%;animation:shine 3s linear infinite}
 @keyframes shine{50%{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stats div{padding:12px;border:1px solid #a75de933;border-radius:16px;background:#21152f;font-size:12px;color:#bbaacb}
+.stats b{display:block;font-size:20px;color:#fff}
+#owner label{display:block;margin:10px 0 6px;font-size:13px;color:#c9b8d8}
+#owner input{margin-bottom:0}#owner summary{font-size:16px}#owner textarea{margin:10px 0}
+#saveAll{margin-top:14px}#team,#bans{display:block}
+.person{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.person button{width:auto;padding:8px 12px}
+.notice{padding:14px;margin-bottom:16px;border-radius:16px;border:1px solid #ffd36b66;background:#ffd36b1a;color:#ffe2a0;text-align:center}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.trust div{padding:12px 4px;border-radius:16px;background:#ffffff0d;text-align:center;font-size:11px;color:#c9b8d8}
+.trust b{display:block;font-size:18px;color:#fff}
+.hint{font-size:12px;color:#9d8bb3;margin:6px 0 0}
+#toggle{margin-bottom:12px}
+.saved{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.saved button{width:auto;padding:9px 12px;font-size:13px;background:#21152f;border:1px solid #583b70}
+body.s-spring{background:#0e1a18}body.s-summer{background:#08182a}body.s-autumn{background:#1c100c}
+body.s-spring #send,body.s-spring .chips.pay button.on,body.s-spring .rate-card,body.s-spring nav button.on{background:linear-gradient(90deg,#3fbf8a,#e78fc4)}
+body.s-summer #send,body.s-summer .chips.pay button.on,body.s-summer .rate-card,body.s-summer nav button.on{background:linear-gradient(90deg,#1fa2e0,#f2a93b)}
+body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,body.s-autumn nav button.on{background:linear-gradient(90deg,#d8662f,#b8433f)}
+.hero{position:relative;margin-bottom:18px;padding:30px 16px;border-radius:28px;overflow:hidden;border:1px solid #ffffff1f;background:linear-gradient(145deg,#ff73d52e,#9664ec2e 55%,#83f5e11f)}
+.hero::after{content:"";position:absolute;inset:-60% auto auto -30%;width:60%;height:220%;background:linear-gradient(90deg,transparent,#ffffff17,transparent);transform:rotate(25deg);animation:sweep 6s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.coin{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:bold 36px Arial;background:linear-gradient(145deg,#4fe0b0,#1c8f78);box-shadow:0 0 34px #4fe0b088,inset 0 0 0 5px #ffffff2e;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.rate-card{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;margin-bottom:18px;border-radius:22px;background:linear-gradient(110deg,#df55b9,#6f4ce0);box-shadow:0 10px 30px #9664ec55}
+.rate-card b{display:block;font-size:30px}.rate-card small{opacity:.85}.rate-card i{font-style:normal;font-size:34px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.tile{padding:16px 12px;border-radius:20px;background:linear-gradient(160deg,#2a1b40,#171021);border:1px solid #bd78ff33;font-size:12px;color:#bbaacb;line-height:1.5}
+.tile span{display:block;font-size:28px;margin-bottom:8px}.tile b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.quick button{padding:14px 4px;border-radius:18px;background:#21152f;border:1px solid #583b70;font-size:12px;line-height:1.6}
+.quick b{display:block;font-size:17px}
+.step{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:8px;border-radius:18px;background:#21152fcc;border-left:4px solid #df55b9;font-size:13px;color:#bbaacb}
+.step em{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:bold;color:#fff;background:linear-gradient(135deg,#df55b9,#9664ec)}
+.step b{display:block;color:#fff;font-size:15px}
+.chips.pay button{padding:18px 8px;border-radius:20px;line-height:1.5}
+.chips.pay button span{display:block;font-size:28px}.chips.pay button small{font-weight:normal;opacity:.8}
+.chips.pay button.on{box-shadow:0 0 22px #df55b988}
+.ticket,form,.row,.trust div{border-radius:24px}
+.who{text-align:center;padding:24px 16px;margin-bottom:12px;border-radius:26px;background:linear-gradient(145deg,#ff73d53d,#9664ec3d);border:1px solid #ffffff22}
+.ava{width:104px;height:104px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:52px;background-size:cover;background-position:center;box-shadow:0 0 0 4px #ffffff33,0 0 30px #df55b977}
+.who h2{margin:0;font-size:22px}.progress{height:10px;margin:12px 0 6px;border-radius:6px;background:#00000055;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#83f5e1,#df55b9)}
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.pick button{padding:8px 0;font-size:20px;background:#120d1b;border:2px solid transparent}
+.pick button.on{border-color:#fff}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{padding:12px 4px;border-radius:16px;background:#21152f;text-align:center;font-size:11px;color:#bbaacb}
+.badge span{display:block;font-size:26px}.badge.locked{opacity:.3;filter:grayscale(1)}
 </style>
 </head>
 <body>
@@ -80,12 +130,18 @@ output.pop{animation:pop .25s}
 <main>
   <div class="logo">✦ PinkSwap</div>
   <section class="hero">
+    <div class="coin">₮</div>
     <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
     <p>Удобный калькулятор обмена.<br>Рассчитай, сколько рублей получишь.</p>
     <div class="status">✦ Демо-версия обменника</div>
   </section>
   <nav><button data-tab="exchange" class="on"><span>💱</span>Обмен</button><button data-tab="mine"><span>📋</span>Заявки</button><button data-tab="reviews"><span>⭐</span>Отзывы</button><button data-tab="profile"><span>👤</span>Профиль</button><button data-tab="faq"><span>❓</span>Вопросы</button><button data-tab="admin" id="adminTab" hidden><span>⚙️</span>Админ</button></nav>
   <div id="exchange">
+  <div class="notice" id="notice" hidden></div>
+  <div class="trust" id="trust"></div>
+  <div class="rate-card"><div><small>Курс продажи за 1 USDT</small><b id="bigRate"></b></div><i>💱</i></div>
+  <h2>⚡ Быстрый выбор</h2>
+  <div class="quick" id="quick"></div>
   <h2>Шаг 1. Сумма</h2>
   <section class="ticket">
     <label for="amount">Вы отдаёте, RUB</label>
@@ -102,19 +158,39 @@ output.pop{animation:pop .25s}
     <h2>Шаг 2. Как получить USDT</h2>
     <p class="info">Только чеком: Crypto Bot или xRocket</p>
     <div class="chips pay">
-      <button type="button" data-pay="Чек Crypto Bot">Crypto Bot · чеком</button>
-      <button type="button" data-pay="Чек xRocket">xRocket · чеком</button>
+      <button type="button" data-pay="Чек Crypto Bot"><span>🤖</span>Crypto Bot<br><small>чеком</small></button>
+      <button type="button" data-pay="Чек xRocket"><span>🚀</span>xRocket<br><small>чеком</small></button>
     </div>
     <h2>Шаг 3. Ваши данные</h2>
     <p class="info" style="margin-bottom:10px">Это демо: вводите выдуманные данные.</p>
+    <div class="saved" id="saved"></div>
     <input id="name" placeholder="ФИО" maxlength="60" required>
-    <input id="contact" type="tel" placeholder="Телефон" maxlength="20" required>
-    <input id="bank" placeholder="Банк" maxlength="40" required>
+    <input id="contact" type="tel" placeholder="+7 9XX XXX-XX-XX" maxlength="18" inputmode="tel" required>
+    <p class="hint" id="phoneHint" style="margin:-8px 0 12px"></p>
+    <select id="bankSelect"><option value="">Выберите банк</option><option>Сбербанк</option><option>Т-Банк</option><option>Альфа-Банк</option><option>ВТБ</option><option>Озон Банк</option><option>Газпромбанк</option><option>Райффайзен Банк</option><option>Совкомбанк</option><option>Почта Банк</option><option value="other">Другой банк</option></select>
+    <input id="bank" placeholder="Название банка" maxlength="40" hidden>
     <label id="pdfRow" hidden style="display:block;margin-bottom:15px"><input type="checkbox" id="pdf" style="width:auto;margin:0 8px 0 0">Нужен PDF-чек выплаты по СБП</label>
     <textarea id="comment" placeholder="Комментарий (необязательно)" maxlength="300"></textarea>
+    <button type="button" class="ghost" id="keep" style="margin-bottom:10px">💾 Сохранить реквизиты на этом устройстве</button>
     <button id="send">Отправить заявку</button>
   </form>
   <div id="message"></div>
+  <h2>🧭 Три шага</h2>
+  <div class="step"><em>1</em><div><b>Сумма</b>Введите USDT и сразу увидите рубли</div></div>
+  <div class="step"><em>2</em><div><b>Реквизиты</b>Способ передачи, ФИО, телефон и банк</div></div>
+  <div class="step"><em>3</em><div><b>Статус</b>Следите за заявкой во вкладке «Заявки»</div></div>
+  <h2>✨ Что внутри</h2>
+  <div class="grid">
+    <div class="tile"><span>💜</span><b>Понятный расчёт</b>Курс и сумма видны до отправки</div>
+    <div class="tile"><span>📍</span><b>Статус заявки</b>Создана, в работе, завершена</div>
+    <div class="tile"><span>🏅</span><b>Уровни</b>Снежинка, Лёд и Алмаз в профиле</div>
+    <div class="tile"><span>💾</span><b>Реквизиты</b>Сохраняются на вашем устройстве</div>
+    <div class="tile"><span>🔔</span><b>Курс</b>Уведомление о нужном значении</div>
+    <div class="tile"><span>⭐</span><b>Отзывы</b>Оценки операторов и обменника</div>
+  </div>
+  <details class="row"><summary>Как это работает и правила</summary>
+    <p>1. Укажите сумму и способ передачи USDT.<br>2. Заполните реквизиты для СБП.<br>3. Оператор берёт заявку, статус виден в «Заявках».</p>
+    <p>Заявку можно отменить, пока её не взяли. Личные данные стираются из базы через 30 дней после закрытия. Это демо: реальные переводы не выполняются.</p></details>
   </div>
   <div id="mine" hidden></div>
   <div id="profile" hidden></div>
@@ -132,31 +208,33 @@ output.pop{animation:pop .25s}
     <details class="row"><summary>Как прикрепить фото?</summary><p>Отправьте боту тестовую картинку после заявки.</p></details>
   </div>
   <div id="admin" hidden>
+    <div class="stats" id="stats"></div>
     <h2>Активные заявки</h2>
     <div id="queue"></div>
     <div class="set"><button data-act="refresh">Обновить данные</button></div>
     <div class="set"><input id="vFind" placeholder="Номер или контакт"><button data-act="find" data-from="vFind">Найти</button></div>
     <div id="owner">
-      <h2>Отчёты</h2>
-      <div class="set"><button data-act="stats">Статистика</button><button data-act="export">Таблица</button><button data-act="backup">Копия базы</button></div>
-      <h2>Курс и лимиты</h2>
-      <div class="set"><input id="vRate" inputmode="decimal" placeholder="Курс"><button data-act="rate" data-from="vRate">Сохранить</button></div>
-      <div class="set"><input id="vLimits" placeholder="Мин и макс через пробел"><button data-act="limits" data-from="vLimits">Сохранить</button></div>
-      <div class="set"><button data-act="open" data-value="0">Пауза</button><button data-act="open" data-value="1">Включить приём</button></div>
-      <h2 id="modeTitle">Кому идут заявки</h2>
-      <div class="set"><button data-act="mode" data-value="all">Всем</button><button data-act="mode" data-value="turn">По очереди</button></div>
-      <h2>Админы</h2>
-      <div class="set"><input id="vAdmin" inputmode="numeric" placeholder="ID админа"><button data-act="addadmin" data-from="vAdmin">+</button><button data-act="deladmin" data-from="vAdmin">−</button></div>
-      <h2>Рассылка</h2>
-      <div class="set"><input id="vSend" maxlength="1000" placeholder="Текст"><button data-act="send" data-from="vSend">Далее</button></div>
+      <button id="toggle"></button>
+      <details class="row" open><summary>⚙️ Курс, лимиты и вид</summary>
+        <p class="hint">Измените что нужно и нажмите «Сохранить всё» внизу этого блока.</p>
+        <label>Курс продажи, ₽</label><input id="sRate" inputmode="decimal">
+        <label>Минимум и максимум, ₽</label><div class="set"><input id="sLow" inputmode="decimal"><input id="sHigh" inputmode="decimal"></div>
+        <input id="sOpen" type="hidden">
+        <label>Объявление для клиентов</label><input id="sNotice" maxlength="150" placeholder="Например: сегодня работаем до 22:00"><p class="hint">Пусто = баннера нет.</p>
+        <label>Оформление</label><select id="sSeason"><option value="auto">По календарю</option><option value="winter">❄ Зима</option><option value="spring">🌸 Весна</option><option value="summer">☀ Лето</option><option value="autumn">🍂 Осень</option></select>
+        <label>Новые заявки получают</label><select id="sMode"><option value="all">Все операторы</option><option value="turn">По очереди</option></select>
+        <label>Ежедневный отчёт</label><select id="sReport"></select>
+        <button id="saveAll">Сохранить всё</button></details>
+      <details class="row"><summary>👥 Команда</summary><div id="team"></div>
+        <p>Новый оператор пишет боту /joinadmin, или добавьте по ID:</p>
+        <div class="set"><input id="vAdmin" inputmode="numeric" placeholder="ID"><button data-act="addadmin" data-from="vAdmin">Добавить</button></div></details>
+      <details class="row"><summary>🚫 Блокировки</summary><div id="bans"></div>
+        <div class="set"><input id="vBan" inputmode="numeric" placeholder="ID клиента"><button data-act="ban" data-from="vBan">Блок</button></div></details>
+      <details class="row"><summary>📣 Рассылка</summary><textarea id="vSend" maxlength="1000" placeholder="Текст всем клиентам"></textarea><button data-act="send" data-from="vSend">Проверить и отправить</button></details>
+      <details class="row"><summary>📊 Отчёты</summary><div class="set"><button data-act="stats">Статистика</button><button data-act="export">Таблица</button><button data-act="backup">Копия базы</button></div></details>
     </div>
   </div>
   <button class="ghost" id="support">💬 Поддержка</button>
-  <section class="features">
-    <div class="row">💜<h2>Удобство</h2><p>Простой интерфейс и понятный калькулятор.</p></div>
-    <div class="row">❄️<h2>Прозрачный курс</h2><p>Отображается выбранный курс обмена.</p></div>
-    <div class="row">✨<h2>Комфорт</h2><p>Современный дизайн для любых устройств.</p></div>
-  </section>
   <footer>Демонстрационный интерфейс. Реальные обменные операции не выполняются.</footer>
 </main>
 <script>
@@ -209,6 +287,9 @@ const label = id => document.querySelector(`label[for="${id}"]`);
 
 $("form").onsubmit = e => {
   e.preventDefault();
+  const phone = cleanPhone($("contact").value);
+  if (!phone) return $("message").textContent = "Проверьте номер телефона.";
+  $("contact").value = phone;
   const data = {name: $("name").value.trim(), contact: $("contact").value.trim(),
     sum: Number($("amount").value) * (side === "sell" ? SELL : 1), usdt: Number($("amount").value), pdf: side === "sell" && $("pdf").checked, comment: $("comment").value.trim(), operation: side === "sell" ? "Продажа USDT" : "Покупка USDT", method: pay, bank: $("bank").value.trim()};
   if (!pay) return $("message").textContent = "Выберите Crypto Bot или xRocket.";
@@ -249,9 +330,6 @@ const role = q.get("admin");
 const esc2 = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 $("adminTab").hidden = !role;
 $("owner").hidden = role !== "2";
-$("modeTitle").textContent = "Кому идут заявки: " + (q.get("mode") === "turn" ? "по очереди" : "всем");
-$("vRate").value = SELL;
-$("vLimits").value = MIN + " " + MAX;
 const btn = (id, st, text) => `<button data-act="status" data-id="${Number(id)}" data-value="${st}">${text}</button>`;
 $("queue").innerHTML = rows("queue").map(r => {
   if (r[5]) return `<div class="row"><b>№${Number(r[0])}</b> ⏳ В работе · оператор ${esc2(r[5])}</div>`;
@@ -337,6 +415,165 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
   if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
   window.scrollTo({top: 0, behavior: "smooth"});
 }));
+</script>
+<script>
+if (q.get("admin") === "2") {
+  let D = {};
+  try { D = JSON.parse(q.get("d")) || {}; } catch (e) {}
+  const day = D.day || [0, 0], week = D.week || [0, 0];
+  const tile = (value, title) => `<div><b>${value}</b>${title}</div>`;
+  $("stats").innerHTML = tile(Number(day[0]), "заявок за сутки") + tile(fmt(Number(day[1])) + " ₽", "завершено за сутки") +
+    tile(Number(week[0]), "заявок за 7 дней") + tile(fmt(Number(week[1])) + " ₽", "завершено за 7 дней") +
+    tile(rows("queue").length, "активных сейчас") + tile(Number(D.users || 0), "клиентов всего");
+  $("sReport").innerHTML = '<option value="">Выключен</option>' +
+    Array.from({length: 24}, (_, i) => `<option value="${i}">В ${i}:00</option>`).join("");
+  $("sRate").value = SELL;
+  $("sLow").value = MIN;
+  $("sHigh").value = MAX;
+  $("sOpen").value = OPEN ? "1" : "0";
+  $("sMode").value = q.get("mode") || "all";
+  $("sReport").value = D.report || "";
+  $("team").innerHTML = (D.team || []).map(([id, name, off, done], i) => `<div class="person"><span>${off ? "💤" : "🟢"} ${esc2(name)}${i === 0 ? " 👑" : ""}<br><small>ID ${Number(id)} · завершено за 7 дней: ${Number(done)}</small></span>${i ? `<button data-act="deladmin" data-value="${Number(id)}">Убрать</button>` : ""}</div>`).join("");
+  $("bans").innerHTML = (D.ban || []).map(id => `<div class="person"><span>ID ${Number(id)}</span><button data-act="unban" data-value="${Number(id)}">Разблокировать</button></div>`).join("") || "<p>Заблокированных нет.</p>";
+  const num = id => $(id).value.trim().replace(",", ".");
+  $("saveAll").onclick = () => tg && tg.sendData(JSON.stringify({type: "admin", act: "save", rate: num("sRate"),
+    low: num("sLow"), high: num("sHigh"), open: $("sOpen").value, mode: $("sMode").value, report: $("sReport").value, season: $("sSeason").value, notice: $("sNotice").value.trim()}));
+}
+</script>
+<script>
+const chosen = q.get("season") || "auto";
+const month = new Date().getMonth();
+const season = chosen !== "auto" ? chosen : month < 2 || month === 11 ? "winter" : month < 5 ? "spring" : month < 8 ? "summer" : "autumn";
+const LOOK = {winter: ["❄", "с зимним настроением"], spring: ["🌸", "по-весеннему легко"], summer: ["☀️", "в летнем ритме"], autumn: ["🍂", "с осенним уютом"]}[season];
+document.body.classList.add("s-" + season);
+document.querySelectorAll(".snow").forEach(el => el.textContent = LOOK[0]);
+document.querySelector(".hero h1").innerHTML = `Обмен <span>USDT</span><br>${LOOK[1]} ${LOOK[0]}`;
+
+if (q.get("notice")) { $("notice").textContent = "📣 " + q.get("notice"); $("notice").hidden = false; }
+const T = (X.t || [0, 0]), score = (X.s || [0, 0]);
+$("trust").innerHTML = `<div><b>${Number(T[0])}</b>заявок завершено</div><div><b>${T[1] ? Number(T[1]) + " мин" : "—"}</b>среднее время</div><div><b>${score[1] ? "⭐ " + Number(score[0]) : "—"}</b>оценка клиентов</div>`;
+
+const getSaved = () => { try { return JSON.parse(load("details")) || []; } catch (e) { return []; } };
+function drawSaved() {
+  const list = getSaved();
+  $("saved").innerHTML = list.map((d, i) => `<button type="button" data-use="${i}">🏦 ${esc(d.bank)} ··${esc(d.contact.slice(-4))}</button>`).join("") +
+    (list.length ? '<button type="button" id="forget">🗑</button>' : "");
+  document.querySelectorAll("[data-use]").forEach(b => b.onclick = () => {
+    const d = list[b.dataset.use];
+    ["name", "contact", "bank"].forEach(k => $(k).value = d[k]);
+  });
+  if ($("forget")) $("forget").onclick = () => { save("details", "[]"); drawSaved(); };
+}
+$("keep").onclick = () => {
+  const d = {name: $("name").value.trim(), contact: $("contact").value.trim(), bank: $("bank").value.trim()};
+  if (!d.name || !d.contact || !d.bank) return $("message").textContent = "Сначала заполните ФИО, телефон и банк.";
+  save("details", JSON.stringify([d, ...getSaved().filter(x => x.contact !== d.contact || x.bank !== d.bank)].slice(0, 4)));
+  drawSaved();
+  $("message").textContent = "Реквизиты сохранены.";
+};
+drawSaved();
+
+if (q.get("admin") === "2") {
+  $("sNotice").value = q.get("notice") || "";
+  $("sSeason").value = chosen;
+  $("toggle").textContent = OPEN ? "🟢 Приём включён · нажмите для паузы" : "🔴 Пауза · нажмите, чтобы включить";
+  $("toggle").onclick = () => tg && tg.sendData(JSON.stringify({type: "admin", act: "open", value: OPEN ? "0" : "1"}));
+}
+</script>
+<script>
+$("bigRate").textContent = fmt(SELL) + " ₽";
+$("quick").innerHTML = [10, 50, 100].map(v => `<button type="button" data-usdt="${v}"><b>${v} USDT</b>${fmt(v * SELL)} ₽</button>`).join("");
+document.querySelectorAll("[data-usdt]").forEach(b => b.onclick = () => {
+  $("amount").value = b.dataset.usdt;
+  calc();
+  $("amount").scrollIntoView({behavior: "smooth", block: "center"});
+});
+</script>
+<script>
+{
+  const [nick = "", emoji = "", color = 0, id = 0] = X.me || [];
+  const COLORS = ["#df55b9", "#9664ec", "#2aa7d8", "#2fae7c", "#e08a2e", "#d84a5f"];
+  const EMOJI = ["❄", "🐱", "🦊", "🐼", "🚀", "💎", "👑", "🔥", "🌸", "🎧", "🐧", "⚡"];
+  let face = emoji || "❄", tone = Number(color) || 0;
+  const [total = 0, done = 0, amount = 0] = X.p || [];
+  const level = done >= 10 ? "💎 Алмаз" : done >= 3 ? "🧊 Лёд" : "❄ Снежинка";
+  const goal = done >= 10 ? 10 : done >= 3 ? 10 : 3;
+  const tgName = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "Гость";
+  $("profile").firstElementChild.remove();
+  $("profile").insertAdjacentHTML("afterbegin", `
+    <div class="who"><div class="ava" id="ava"></div><h2>${esc(nick || tgName)}</h2><p>${level}</p>
+      <div class="progress"><i style="width:${Math.min(100, done / goal * 100)}%"></i></div>
+      <small>${done >= 10 ? "Высший уровень" : `Завершено ${Number(done)} из ${goal} до следующего уровня`}</small></div>
+    <div class="trust"><div><b>${Number(total)}</b>заявок</div><div><b>${Number(done)}</b>завершено</div><div><b>${fmt(Number(amount))}</b>рублей</div></div>
+    <div class="badges">${[["🎯", "Первая заявка", total >= 1], ["✅", "Первый успех", done >= 1], ["🧊", "Уровень Лёд", done >= 3], ["💎", "Уровень Алмаз", done >= 10], ["💰", "10 000 ₽", amount >= 10000], ["🏷", "Свой ник", !!nick]]
+      .map(([i, t, ok]) => `<div class="badge ${ok ? "" : "locked"}"><span>${i}</span>${t}</div>`).join("")}</div>
+    <details class="row" style="margin-top:12px"><summary>✏️ Изменить профиль</summary>
+      <input id="nick" maxlength="20" placeholder="Ваш ник" value="${esc(nick)}" style="margin-top:10px">
+      <div class="pick">${EMOJI.map(e => `<button type="button" data-face="${e}">${e}</button>`).join("")}</div>
+      <div class="pick">${COLORS.map((c, i) => `<button type="button" data-tone="${i}" style="background:${c};height:36px"></button>`).join("")}</div>
+      <button type="button" id="saveMe">Сохранить профиль</button>
+      <button type="button" class="ghost" id="photoBtn">📷 Своё фото (только на этом устройстве)</button>
+      <button type="button" class="ghost" id="photoOff">Убрать фото</button>
+      <input type="file" id="photo" accept="image/*" hidden></details>
+    ${id ? `<button type="button" class="ghost" id="copyId" style="margin:0 0 12px">🆔 Мой ID: ${Number(id)} · скопировать</button>` : ""}`);
+
+  const draw = () => {
+    const photo = load("avatar");
+    const ava = $("ava");
+    ava.style.background = photo ? `url(${photo}) center/cover` : COLORS[tone];
+    ava.textContent = photo ? "" : face;
+    document.querySelectorAll("[data-face]").forEach(b => b.classList.toggle("on", b.dataset.face === face));
+    document.querySelectorAll("[data-tone]").forEach(b => b.classList.toggle("on", Number(b.dataset.tone) === tone));
+  };
+  document.querySelectorAll("[data-face]").forEach(b => b.onclick = () => { face = b.dataset.face; save("avatar", ""); draw(); });
+  document.querySelectorAll("[data-tone]").forEach(b => b.onclick = () => { tone = Number(b.dataset.tone); draw(); });
+  $("saveMe").onclick = () => send({type: "profile", nick: $("nick").value.trim(), emoji: face, color: tone});
+  $("photoBtn").onclick = () => $("photo").click();
+  $("photoOff").onclick = () => { save("avatar", ""); draw(); };
+  $("photo").onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"), side = Math.min(img.width, img.height);
+      c.width = c.height = 200;
+      c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 200, 200);
+      save("avatar", c.toDataURL("image/jpeg", 0.8));
+      URL.revokeObjectURL(img.src);
+      draw();
+    };
+    img.src = URL.createObjectURL(file);
+  };
+  if ($("copyId")) $("copyId").onclick = () => navigator.clipboard && navigator.clipboard.writeText(String(id)).then(() => $("copyId").textContent = "ID скопирован ✅");
+  draw();
+}
+</script>
+<script>
+function cleanPhone(text) {
+  let d = text.replace(/\D/g, "");
+  if (d.length === 11 && "78".includes(d[0])) d = d.slice(1);
+  return d.length === 10 && d[0] === "9" ? "+7" + d : "";
+}
+function syncBank() {
+  const value = $("bank").value, select = $("bankSelect");
+  if (document.activeElement === select || select.value === "other" && !value) return;
+  const listed = [...select.options].some(o => o.value === value);
+  select.value = listed ? value : "other";
+  $("bank").hidden = select.value !== "other";
+}
+$("bankSelect").onchange = () => {
+  const other = $("bankSelect").value === "other";
+  $("bank").value = other ? "" : $("bankSelect").value;
+  $("bank").hidden = !other;
+  if (other) $("bank").focus();
+};
+document.addEventListener("click", e => { if (e.target.closest("[data-use]")) syncBank(); });
+syncBank();
+
+$("contact").oninput = () => {
+  const ok = cleanPhone($("contact").value);
+  $("phoneHint").textContent = !$("contact").value ? "" : ok ? "✅ " + ok : "Введите номер вида +7 9XX XXX-XX-XX";
+};
 </script>
 </body>
 </html>
