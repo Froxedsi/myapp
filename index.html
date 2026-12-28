@@ -373,7 +373,7 @@ const queue = id => X.a && X.a[0] === id && X.a[1] === "new" ? `<p>Перед в
 $("mine").innerHTML = rows("mine").map(r => {
   const [id, sum, rate, st, sell] = r;
   return `<div class="row">${line(r)}${bar(st)}${queue(Number(id))}
-    ${st === "done" ? `<details><summary>🧾 Чек </summary><p>PinkSwap, заявка №${Number(id)}<br>${sell === "1" ? `${fmt(sum / rate)} USDT → ${fmt(Number(sum))} RUB` : `${fmt(Number(sum))} RUB → ${fmt(sum / rate)} USDT`}<br>Реальный перевод не выполнялся.</p></details>` : ""}
+    ${st === "done" ? `<details><summary>🧾 Чек </summary><p>PinkSwap, заявка №${Number(id)}<br>${sell === "1" ? `${fmt(sum / rate)} USDT → ${fmt(Number(sum))} RUB` : `${fmt(Number(sum))} RUB → ${fmt(sum / rate)} USDT`}<br>перевод выполняется</p></details>` : ""}
     ${st === "new" ? `<div><button data-cancel="${Number(id)}">Отменить</button></div>` : ""}</div>`;
 }).join("") || "<p>Заявок пока нет.</p>";
 
