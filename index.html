@@ -129,6 +129,7 @@ body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,
 <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
   <div class="logo">✦ MonexPay</div>
+  <div style="text-align:center"><span class="status" style="margin:0 0 12px">✦ Демо-версия обменника</span></div>
   <section class="hero">
     <div class="coin">₮</div>
     <h1>Обмен <span>USDT</span><br>с новогодним настроением ❄</h1>
@@ -161,7 +162,7 @@ body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,
       <button type="button" data-pay="Чек xRocket"><span>🚀</span>xRocket<br><small>чеком</small></button>
     </div>
     <h2>Шаг 3. Ваши данные</h2>
-    <p class="info" style="margin-bottom:10px">Введите реквизиты для получение средств</p>
+    <p class="info" style="margin-bottom:10px">Это демо: вводите выдуманные данные.</p>
     <div class="saved" id="saved"></div>
     <input id="name" placeholder="ФИО" maxlength="60" required>
     <input id="contact" type="tel" placeholder="+7 9XX XXX-XX-XX" maxlength="18" inputmode="tel" required>
@@ -174,6 +175,7 @@ body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,
     <button id="send">Отправить заявку</button>
   </form>
   <div id="message"></div>
+  <p class="hint" style="text-align:center">Демонстрационный интерфейс. Реальные обменные операции не выполняются.</p>
   <h2>🧭 Три шага</h2>
   <div class="step"><em>1</em><div><b>Сумма</b>Введите USDT и сразу увидите рубли</div></div>
   <div class="step"><em>2</em><div><b>Реквизиты</b>Способ передачи, ФИО, телефон и банк</div></div>
@@ -189,7 +191,7 @@ body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,
   </div>
   <details class="row"><summary>Как это работает и правила</summary>
     <p>1. Укажите сумму и способ передачи USDT.<br>2. Заполните реквизиты для СБП.<br>3. Оператор берёт заявку, статус виден в «Заявках».</p>
-    <p>Заявку можно отменить, пока её не взяли. Личные данные стираются из базы через 30 дней после закрытия. </p></details>
+    <p>Заявку можно отменить, пока её не взяли. Личные данные стираются из базы через 30 дней после закрытия. Это демо: реальные переводы не выполняются.</p></details>
   </div>
   <div id="mine" hidden></div>
   <div id="profile" hidden></div>
@@ -202,6 +204,7 @@ body.s-autumn #send,body.s-autumn .chips.pay button.on,body.s-autumn .rate-card,
   </div>
   <div id="faq" hidden>
    
+    <details class="row"><summary>Это настоящий обмен?</summary><p>Нет, это демо. Деньги и USDT не переводятся, чеки отправлять не нужно.</p></details>
     <details class="row"><summary>Как узнать статус заявки?</summary><p>Во вкладке «Мои заявки». Бот также пришлёт сообщение.</p></details>
     <details class="row"><summary>Как связаться с оператором?</summary><p>Оператор вам сам напишет, если у вас с ним активная сделка</p></details>
     <details class="row"><summary>Как прикрепить фото?</summary><p>Отправьте боту тестовую картинку после заявки.</p></details>
@@ -248,7 +251,7 @@ const fmt = n => n.toLocaleString("ru-RU", {maximumFractionDigits: 2});
 
 $("amount").value = MIN;
 $("limits").textContent = "От " + fmt(MIN) + " до " + fmt(MAX) + " RUB";
-$("rate").textContent = "курс: 1 USDT = " + fmt(RATE) + " RUB";
+$("rate").textContent = "Демо-курс: 1 USDT = " + fmt(RATE) + " RUB";
 let side = "buy";
 const SELL = Number(q.get("sell")) || 93;
 const calc = () => {
@@ -275,7 +278,7 @@ const label = id => document.querySelector(`label[for="${id}"]`);
   const sell = true;
   label("amount").textContent = sell ? "Вы отдаёте, USDT" : "Вы отдаёте, RUB";
   $("result").previousElementSibling.textContent = sell ? "Вы получите по СБП, RUB" : "Вы получите, USDT";
-  $("rate").textContent = "курс: 1 USDT = " + fmt(sell ? SELL : RATE) + " RUB";
+  $("rate").textContent = "Демо-курс: 1 USDT = " + fmt(sell ? SELL : RATE) + " RUB";
   $("form").querySelector("h2").textContent = sell ? "Шаг 2. Как передать USDT" : "Шаг 2. Как получить USDT";
   [document.querySelector("[data-sum]").parentElement, $("want"), label("want")].forEach(el => el.hidden = sell);
   $("pdfRow").hidden = !sell;
